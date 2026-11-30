@@ -36,7 +36,6 @@ class MainActivity : AppCompatActivity() {
     private val cardDark = Color.parseColor("#18181C")
     private val cardSoft = Color.parseColor("#222228")
     private val textLight = Color.parseColor("#F5F5F7")
-    private val textMuted = Color.parseColor("#A1A1AA")
     private val okGreen = Color.parseColor("#22C55E")
 
     private lateinit var contentContainer: FrameLayout
@@ -49,7 +48,7 @@ class MainActivity : AppCompatActivity() {
     private var isPlayingMusic = false
     private var currentTrackIndex = 0
     private var isShuffle = false
-    private var repeatMode = 0 // 0=Off, 1=All, 2=One
+    private var repeatMode = 0
     private var autoPlayEnabled = true
     private var crossfadeSec = 4
     private var videoSpeed = 1.0f
@@ -76,7 +75,6 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        // Top Header + Animation Status
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(cardDark)
@@ -113,7 +111,6 @@ class MainActivity : AppCompatActivity() {
         header.addView(titleRow)
         header.addView(statusBanner)
 
-        // Navigation Tabs
         val tabScroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
             setBackgroundColor(cardDark)
@@ -147,7 +144,6 @@ class MainActivity : AppCompatActivity() {
         }
         tabScroll.addView(tabBar)
 
-        // Main Screen Container
         contentContainer = FrameLayout(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -157,7 +153,6 @@ class MainActivity : AppCompatActivity() {
             setPadding(28, 20, 28, 20)
         }
 
-        // Persistent MiniPlayer
         miniPlayerBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -294,9 +289,7 @@ class MainActivity : AppCompatActivity() {
         }
         box.addView(nowPlaying)
 
-        val metaText = makeBodyText(
-            "Shuffle: ${if (isShuffle) "ON" else "OFF"} • Repeat: ${repeatLabel()} • Crossfade: ${crossfadeSec}s • AutoPlay: ${if (autoPlayEnabled) "ON" else "OFF"}"
-        )
+        val metaText = makeBodyText(currentMusicMeta())
         box.addView(metaText)
 
         val seek = SeekBar(this).apply {
@@ -381,9 +374,7 @@ class MainActivity : AppCompatActivity() {
         val box = makeColumnBox()
 
         box.addView(makeSectionTitle("Video Player (Lock, Zoom, Speed, Overlay)"))
-        val videoState = makeBodyText(
-            "Speed: ${videoSpeed}x • Zoom: ${String.format("%.1f", videoZoom)}x • Lock: ${if (videoLocked) "LOCKED" else "UNLOCKED"}"
-        )
+        val videoState = makeBodyText(currentVideoMeta())
         box.addView(videoState)
 
         val row1 = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -605,7 +596,7 @@ class MainActivity : AppCompatActivity() {
             setColor(neonOrange)
         }
         setPadding(24, 16, 24, 16)
-        setOnClickListener { onClick() }
+        setOnClickListener(View.OnClickListener { onClick() })
     }
 
     private fun makePillButton(label: String, onClick: () -> Unit): Button = Button(this).apply {
@@ -618,7 +609,7 @@ class MainActivity : AppCompatActivity() {
             setStroke(2, neonOrange)
         }
         setPadding(22, 14, 22, 14)
-        setOnClickListener { onClick() }
+        setOnClickListener(View.OnClickListener { onClick() })
     }
 
     private fun toast(msg: String) {
