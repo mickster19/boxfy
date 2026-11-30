@@ -1,0 +1,14 @@
+name: Boxfy CI
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Verify project files
+        run: ls -la index.html docs/permissions.md
