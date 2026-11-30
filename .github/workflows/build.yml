@@ -5,10 +5,15 @@ on:
     branches: [ main ]
 
 jobs:
-  check:
+  package:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      - name: Verify project files
-        run: ls -la index.html docs/permissions.md
+      - name: Prepare Boxfy package
+        run: mkdir -p dist && cp index.html README.md dist/ && cp -r docs dist/docs
+      - name: Upload Boxfy artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: boxfy-build
+          path: dist/
